@@ -1,42 +1,19 @@
-# Progetto: Simulazione di un Sistema PET (Tomografia ad Emissione di Positroni)
+# Progetto - Positron Emission Tomography
 
-La **Tomografia ad Emissione di Positroni** (*Positron Emission Tomography* - **PET**) è una tecnica diagnostica di medicina nucleare particolarmente utile per lo studio della fisiologia del paziente, ad esempio nel tracciamento e nell'analisi di malattie neoplastiche ([Wikipedia - PET](https://it.wikipedia.org/wiki/Tomografia_a_emissione_di_positroni)).
-
----
-
-## Principio fisico
-
-La PET si basa sull'utilizzo di sostanze radioattive (traccianti) iniettate nel paziente che decadono tramite **decadimento $\beta^+$**:
+La Tomografia ad Emissione di Positroni si basa sull'utilizzo di sostanze radioattive che decadono secondo il processo &beta;+ iniettate nel paziente. Il processo &beta;+ avviene quando un protone instabile all'interno del nucleo atomico si trasforma in un neutrone emettendo un positrone (e un neutrino elettronico) che poi annichila con un elettrone generando due fotoni da **511 keV** emessi in direzione diametralmente opposte:
 
 $$p \to n + e^+ + \nu_e$$
 
-Il processo prevede l'emissione di un **positrone** ($e^+$) che, dopo aver percorso una breve distanza all'interno del tessuto corporeo, **annichila** interagendo con un elettrone ($e^-$) del mezzo:
-
 $$e^+ + e^- \to \gamma + \gamma$$
 
-L'annichilazione genera due fotoni $\gamma$ ciascuno con energia pari a $511\text{ keV}$, emessi in direzioni quasi perfettamente diametralmente opposte (a $180^\circ$).
+I fotoni vengono rivelati da una serie di rivelatori disposti in una corona circolare in cui ci si aspetta che due fotoni vengano rivelati in posizioni diametralmente opposte quasi in contemporanea (*rivelazione in coincidenza*).
 
----
+Sapendo esattamente quale rivelatore ha colpito il primo fotone e quale ha colpito il secondo, la macchina sa che l'evento di annichilazione deve essere avvenuto da qualche parte lungo la retta che congiunge quei due rivelatori (questa viene detta Line of Response LOR). 
 
-## Rivelazione dei fotoni
+Questa linea però dice solo che il tumore si trova da qualche parte lungo la congiungente, ma non è detta che l'evento di annichilazione sia avvenuto esattamente a metà della retta, per questo quando si ripete il processo per migliaia di volte in pochi secondi ogni singola annichilazione genererà una LOR e, dato che la maggior parte dei decadimenti radioattivi avviene dentro il tumore che è la fonte principale, tutte queste rette potranno essere intersecate e si sovrapporranno proprio sopra al tumore. Dove si accumulano e si sovrappongono a più alta densità si può vedere una sorta di mappa digitale che mostra un hot spot (aka la posizione del tumore).
 
-I fotoni vengono rivelati da una serie di sensori disposti lungo una **corona circolare** attorno al paziente. Quando due fotoni vengono registrati da elementi diametralmente opposti entro una finestra temporale ristretta (coincidenza temporale), viene identificata una linea di risposta (*Line of Response* - LOR).
+Per i sistemi con alta risoluzione temporale, la differenza di tempo di volo può fornire informazioni sulla posizione di emissione in quanto la minima differenza nel tempo di arrivo dei due fotoni fornisce un'informazione aggiuntiva che consente di restringere direttamente la posizione del punto di emissione lungo la linea di risposta.
 
-Nei sistemi avanzati a **Tempo di Volo** (*Time-of-Flight* - **TOF-PET**), caratterizzati da una spiccata risoluzione temporale, la minima differenza nel tempo di arrivo dei due fotoni ($\Delta t$) consente di risalire direttamente alla posizione del punto di emissione lungo la LOR.
-
----
-
-## Dettagli del progetto software
-
-1. **Sviluppo del pacchetto software:**
-   - Definire un'architettura software a oggetti per modellare un sistema PET.
-   - Rendere il sistema ampiamente configurabile nei parametri costruttivi e operativi (es. dimensioni della corona, numero di pixel/detector, risoluzione spaziale, risoluzione temporale, efficienza di rivelazione).
-
-2. **Simulazione e analisi:**
-   - Utilizzare il pacchetto sviluppato per simulare diverse configurazioni del sistema.
-   - Confrontare la qualità delle immagini diagnostiche ottenute (o del profilo di ricostruzione) al variare dei diversi parametri del rivelatore.
-
----
-
-## Suggerimenti tecnici
-- Risoluzioni temporali adeguate per la simulazione del tempo di volo (TOF) sono dell'ordine dei **nanosecondi** ($\text{ns}$) o di **frazioni di nanosecondo** (es. $200\text{ ps} - 500\text{ ps}$).
+Dettagli Progetto:
+Va definito un pacchetto software che permetterà di descrivere un sistema *PET* con caratteristiche (dimensioni, risoluzioni, numero pixel, ...) confgurabili.
+Utilizzare il pacchhetto sviluppato per alcuni esempi di configurazione e di risultato diagnostico variando i diversi parametri costruttivi o operativi ricordando che risoluzioni temporali adeguate sono dell'ordine del *ms* o della frazione di *ns*.
