@@ -37,4 +37,3 @@ def f_g1(x,A,mu,sigma,p0,p1):
     polinomiale = p0*x + p1
     return gauss+polinomiale
 
-p0

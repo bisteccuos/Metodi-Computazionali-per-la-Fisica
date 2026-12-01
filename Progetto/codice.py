@@ -15,7 +15,6 @@ class PETconfig:
         raggio_anello: float = 40.0,
         numero_pixel: int = 512,
         ris_temporale_ns: float = 0.3,
-        inclinazione_deg: float = 0.0,
         n_rivelatori: int = 128
     ):
         ''' Prende i valori in input e li salva dentro
@@ -25,7 +24,6 @@ class PETconfig:
         self.raggio_anello = raggio_anello
         self.numero_pixel = numero_pixel
         self.ris_temporale_ns = ris_temporale_ns
-        self.inclinazione_deg = inclinazione_deg    
         self.n_rivelatori = n_rivelatori
         
     def mostra_parametri(self):   
@@ -35,7 +33,6 @@ class PETconfig:
         print(f"    Raggio dell'anello       {self.raggio_anello} cm")
         print(f"    Numero di pixel          {self.numero_pixel}")
         print(f"    Risoluzione temporale    {self.ris_temporale_ns} ns")
-        print(f"    Inclinazione anello      {self.inclinazione_deg} deg")
         print(f"    Numero rivelatori        {self.n_rivelatori}")
         print("="*45 + "\n")
 
@@ -114,3 +111,72 @@ class PETconfig:
         return x_ann, y_ann
 
 #####################################################################
+
+''' Crea l'oggetto pet con un dato raggio e un certo numero di
+rivelatori secondo lo schema atteso della classee
+'''
+if __name__ == "__main__":
+    pet = PETconfig(raggio_anello=40.0, n_rivelatori=128)
+    pet.mostra_parametri()
+
+    ''' Stabilisco un set di coordinate posizione tumore (in realtà
+    l'utente non le conoscerà) e genero tot punti di annichilazione
+    intorno a quel punto
+    '''
+    centro_reale_tumore = (5.5, -3.2)
+
+    N_eventi = 2000
+    x_ann, y_ann = pet.distribuzione_tumore(N=N_eventi, centro=centro_reale_tumore, sigma=0.8)
+
+    ''' Inizializzo le liste vuote che serviranno a memorizzare
+    i punti d'impatto dei fotoni sui rivelatori
+    '''
+    x_rivelatori_1 = []
+    y_rivelatori_1 = []
+    x_rivelatori_2 = []
+    y_rivelatori_2 = []
+    
+    ''' Il ciclo scorre tutti gli eventi e per ognuno simula
+    l'emissione di due fotoni back to back dal punto di tumore noto
+    calcolando dove il primo e il secondo colpiscono l'anello di
+    rivelatori; se l'impatto è valido ne salva le coordinate nelle
+    liste vuote
+    '''
+    for i in range(N_eventi):
+        origine, dir1, dir2 = pet.emissione_fotoni(x_ann[i], y_ann[i])
+        
+        imp1 = pet.fotoni_su_rivelatore(origine, dir1)
+        imp2 = pet.fotoni_su_rivelatore(origine, dir2)
+        
+        if imp1 is not None and imp2 is not None:
+            x_rivelatori_1.append(imp1[0])
+            y_rivelatori_1.append(imp1[1])
+            x_rivelatori_2.append(imp2[0])
+            y_rivelatori_2.append(imp2[1])
+
+    plt.figure(figsize=(8, 8))
+    
+    x_rev, y_rev = pet.posizione_rivelatori()
+    # Punti disposti a cerchio per i rivelatori
+    plt.scatter(x_rev, y_rev, color='blue', s=20, label='Rivelatori PET')
+
+    ''' Disegna le linee di risposta collegando con linee grigie
+    semitrasparenti 
+    '''
+    for i in range(min(100, len(x_rivelatori_1))):
+        plt.plot([x_rivelatori_1[i], x_rivelatori_2[i]], 
+                 [y_rivelatori_1[i], y_rivelatori_2[i]], 
+                 color='gray', alpha=0.15, linewidth=0.5)
+
+    ''' Indica con una X la posizione del tumore nascosta
+    '''
+    plt.scatter([centro_reale_tumore[0]], [centro_reale_tumore[1]], 
+                color='red', marker='X', s=150, zorder=5, label='Tumore Reale')
+
+    plt.title("Simulazione PET")
+    plt.xlabel("X (cm)")
+    plt.ylabel("Y (cm)")
+    plt.legend()
+    plt.grid(True, linestyle='--', alpha=0.3)
+    plt.axis('equal')
+    plt.show()
