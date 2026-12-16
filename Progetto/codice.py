@@ -79,8 +79,8 @@ class PETconfig:
     l'equazione di secondo grado in t (distanza percorsa) e se il delta
     è minore di zero restituisce None perchè non c'è intersezione,
     se c'è intersezione calcola il parametro positivo e
-    restituisce le coordinate cartesiane esatte del punto in
-    cui il fotone ha colpito l'anello di rivelatori
+    restituisce le coordinate cartesiane esatte del punto in cui il fotone
+    colpisce il rivelatore
     '''
     def fotoni_su_rivelatore(self, origine, direzione):
         # punto di intersezione tra il raggio emesso e la circonferenza dell'anello
