@@ -116,6 +116,25 @@ class PETconfig:
         # coordinate del punto d'impatto sul rivelatore
         punto_impatto = origine + t * direzione
         return punto_impatto # (x,y) del punto di impatto sul rivelatore
+        
+    # Istogramma di densità
+    def dens(self,x1,y1,x2,y2,fov=None,n_punti=200):
+        if fov is None:
+            fov = self.raggio_anello
+        x1 = np.asarray(x1,dtype=float)
+        x2 = np.asarray(x2,dtype=float)
+        y1 = np.asarray(y1,dtype=float)
+        y2 = np.asarray(y2,dtype=float)
+
+        if len(x1) == 0:
+            mappa = np.zeros((self.numero_pixel, self.numero_pixel),dtype=float)
+            return mappa,(-fov,fov,-fov,fov)
+        s = np.linspace(0.0,1.0,n_punti)[:,None]
+        px = x1[None,:] + s*(x2[None,:] - x1[None,:])
+        py = y1[None,:] + s*(y2[None,:] - y1[None,:])
+
+        mappa, _, _ = np.histogram2d(px.ravel(), py.ravel(), bins=self.numero_pixel, range=[[-fov,fov],[-fov,fov]])
+        return mappa.T, (-fov,fov,-fov,fov) # trasposto per avere l'orientamento corretto
 
 ###########################################################################
 
@@ -124,7 +143,7 @@ rivelatori secondo lo schema atteso della classee
 '''
 if __name__ == "__main__": #questa riga mi fa eseguire questo blocco solo quando lancio il file direttamente da python e non quando importo PET config da un altro script
     # Qui creo istanza della classe PETconfig con raggio dell'anello di 40 cm e 128 rivelatori mentre i parametri restanti non citati vengono assunti di default
-    pet = PETconfig(raggio_anello=40.0, n_rivelatori=128) # è questa che modifico per fare più configurazioni
+    pet = PETconfig(raggio_anello=40.0,numero_pixel=256,n_rivelatori=128) # è questa che modifico per fare più configurazioni
     pet.mostra_parametri()
 
     ''' Stabilisco un set di coordinate posizione tumore (in realtà
@@ -133,7 +152,7 @@ if __name__ == "__main__": #questa riga mi fa eseguire questo blocco solo quando
     '''
     centro_reale_tumore = (5.5, -3.2)
 
-    N_eventi = 2000
+    N_eventi = 6000
     x_ann, y_ann = pet.distribuzione_tumore(N=N_eventi, centro=centro_reale_tumore, sigma=0.8)
 
     ''' Inizializzo le liste vuote che serviranno a memorizzare
@@ -167,30 +186,41 @@ if __name__ == "__main__": #questa riga mi fa eseguire questo blocco solo quando
             x_rivelatori_2.append(imp2[0])
             y_rivelatori_2.append(imp2[1])
 
-###############################################################################
+##################################################################
 
-    plt.figure(figsize=(8, 8))
-    
+    fov_zoom = 15.0 # da modificare per zoomare o meno la mappa di densità
+    mappa, extent = pet.dens(x_rivelatori_1,y_rivelatori_1,x_rivelatori_2,y_rivelatori_2, fov=fov_zoom, n_punti=200)
+
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+
+    im = axes[0].imshow(mappa, extent=extent, origin='lower', cmap='hot', interpolation='nearest')
+    fig.colorbar(im, ax=axes[0], label='Conteggio')
+    axes[0].set_title("Mappa di densità dei fotoni rilevati")
+    axes[0].set_xlabel("X (cm)")
+    axes[0].set_ylabel("Y (cm)")
+
     x_rev, y_rev = pet.posizione_rivelatori()
     # Punti disposti a cerchio per i rivelatori
-    plt.scatter(x_rev, y_rev, color='blue', s=20, label='Rivelatori PET') # s=20 è la dimensione dei punti
+    axes[1].scatter(x_rev, y_rev, color='blue', s=20, label='Rivelatori PET') # s=20 è la dimensione dei punti
 
     ''' Disegna le linee di risposta collegando con linee grigie
     semitrasparenti 
     '''
     for i in range(min(100, len(x_rivelatori_1))): # limito il disegno al massimo a 100 linee di risposta per non appesantire il grafico
-        plt.plot([x_rivelatori_1[i], x_rivelatori_2[i]], # traccio il segmento che unisce il punto di impatto del primo fotone con quello del secondo
-                 [y_rivelatori_1[i], y_rivelatori_2[i]], 
-                 color='gray', alpha=0.15, linewidth=0.5)
+        axes[1].plot([x_rivelatori_1[i], x_rivelatori_2[i]], # traccio il segmento che unisce il punto di impatto del primo fotone con quello del secondo
+                     [y_rivelatori_1[i], y_rivelatori_2[i]], 
+                     color='gray', alpha=0.15, linewidth=0.5)
 
     # Indico con una X la posizione del tumore nascosta all'utente
-    plt.scatter([centro_reale_tumore[0]], [centro_reale_tumore[1]], 
-                color='red', marker='X', s=150, zorder=5, label='Tumore Reale (Nascosto)')
+    axes[1].scatter([centro_reale_tumore[0]], [centro_reale_tumore[1]], 
+                    color='red', marker='X', s=150, zorder=5, label='Tumore Reale (Nascosto)')
 
-    plt.title("Simulazione PET: Linee di Risposta (LOR) e Localizzazione")
-    plt.xlabel("X (cm)")
-    plt.ylabel("Y (cm)")
-    plt.legend()
-    plt.grid(True, linestyle='--', alpha=0.3)
-    plt.axis('equal')
+    axes[1].set_title("Simulazione PET")
+    axes[1].set_xlabel("X (cm)")
+    axes[1].set_ylabel("Y (cm)")
+    axes[1].legend()
+    axes[1].grid(True, linestyle='--', alpha=0.3)
+    axes[1].axis('equal')
+
+    plt.tight_layout()
     plt.show()
