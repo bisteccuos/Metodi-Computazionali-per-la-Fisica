@@ -1,7 +1,7 @@
 # Progetto - Positron Emission Tomography
 
 ## Di cosa si tratta
-La Tomografia ad Emissione di Positroni si basa sull'utilizzo di sostanze radioattive che decadono secondo il processo &beta;+ iniettate nel paziente. Il processo &beta;+ avviene quando un protone instabile all'interno del nucleo atomico si trasforma in un neutrone emettendo un positrone (e un neutrino elettronico) che poi annichila con un elettrone generando due fotoni da **511 keV** emessi in direzione diametralmente opposte (*back to back*):
+La Tomografia ad Emissione di Positroni si basa sull'utilizzo di sostanze radioattive che decadono secondo il processo $\beta^+$ iniettate nel paziente. Il processo $\beta^+$ avviene quando un protone instabile all'interno del nucleo atomico si trasforma in un neutrone emettendo un positrone (e un neutrino elettronico) che poi annichila con un elettrone generando due fotoni da **511 keV** emessi in direzione diametralmente opposte (*back to back*):
 
 $$p \to n + e^+ + \nu_e$$
 
@@ -27,15 +27,15 @@ Il pacchetto sviluppato è da utilizzare per alcuni esempi di configurazione e d
 ### Considerazioni
 Nell'output del progetto attualmente viene plottata una grossa X rossa che però, in teoria, sarebbe la posizione reale del tumore non nota all'utente. Per questo ha molto più senso plottare una o più delle seguenti:
 - posizione stimata vs posizione reale + errore;
-- mappa di densità in 2D su griglia proiettando le linee su una griglia di dimensione numero_pixel $\times$ numero_pixel e mostri l'immagine ricostruita. Ovviamente con più pixel o più eventi a disposizione il picco risulta più definito, mentre con meno eventi o una grande deviazione standard appare tutto più sfocato;
+- mappa di densità in 2D su griglia proiettando le linee su una griglia di dimensione `numero_pixel` $\times$ `numero_pixel` e mostri l'immagine ricostruita. Ovviamente con più pixel o più eventi a disposizione il picco risulta più definito, mentre con meno eventi o una grande deviazione standard appare tutto più sfocato;
 - dimensione/diffusione del tumore che mostra, oltre al centro stimato, la deviazione standard che cresce se il tumore è più diffuso;
 - mostrare affiancate due/tre configurazioni e confrontare gli errori di localizzazione.
 
 Quindi nel grafico la X rossa può essere mantenuta come dato noto a priori per valutare l'errore e si può mostrare una mappa di densità ricostruita con errori.
 
 ## Come fare
-Costruisco una griglia quadrata di *numero di pixel* $\times$ *numero di pixel* su una regione di interesse che sta al centro dell'anello oppure addirittura su tutto lo spazio $-[R,R]\times[R,R]$.
+Costruisco una griglia quadrata di *numero di pixel* $\times$ *numero di pixel* su una regione di interesse che sta al centro dell'anello oppure addirittura su tutto lo spazio $[-R,R]\times[-R,R]$.
 È necessario stabilire un campo visivo su entrambi gli assi x e y che sia diviso in *numero di pixel* celle per lato.
-Per ciascuna linea di risposta valida devo campionare k punti lungo il segmento che unisce due punti di impatto sull'anello con *np.linspace(0,1,k)* e incremento di un dato peso (1?) la cella della griglia in cui ciascun punto cade.
+Per ciascuna linea di risposta valida devo campionare k punti lungo il segmento che unisce due punti di impatto sull'anello con `np.linspace(0,1,k)` e incremento di un dato peso (1?) la cella della griglia in cui ciascun punto cade.
 Con pochi punti lungo la retta i punti sembrano tutti staccati, con molti punti invece la striscia sembra più realistica.
-Per visualizzare tutto uso *plt.imshow(...,origin="lower",extent=[-R,R,-R,R],cmap="hot")*.
+Per visualizzare tutto uso `plt.imshow(...,origin="lower",extent=[-R,R,-R,R],cmap="hot")`.
