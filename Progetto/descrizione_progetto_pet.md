@@ -9,7 +9,7 @@ $$e^+ + e^- \to \gamma + \gamma$$
 
 Una serie di rivelatori sono disposti in una corona circolare che ci si aspetta che rilevi in posizioni diametralmente opposte quasi in contemporanea.
 
-Sapendo esattamente quale rivelatore ha colpito il primo fotone e quale ha colpito il secondo, la macchina sa che l'evento di annichilazione deve essere avvenuto da qualche parte lungo la retta che congiunge quei due rivelatori (questa viene detta *Line of Response* **LOR**). 
+Sapendo esattamente quale rivelatore ha colpito il primo fotone e quale ha colpito il secondo, la macchina sa che l'evento di annichilazione deve essere avvenuto da qualche parte lungo la retta che congiunge quei due rivelatori (questa viene detta *Line of Response* (**LOR**)). 
 
 Questa linea però dice solo che il tumore si trova da qualche parte lungo la congiungente, ma non è detta che l'evento di annichilazione sia avvenuto esattamente a metà della retta, per questo quando si ripete il processo per migliaia di volte in pochi secondi ogni singola annichilazione genererà una **LOR** e, dato che la maggior parte dei decadimenti radioattivi avviene dentro il tumore che è la fonte principale, tutte queste rette potranno essere intersecate e si sovrapporranno proprio sopra al tumore. Dove si accumulano e si sovrappongono a più alta densità si può vedere una sorta di mappa digitale che mostra un hot spot (aka la posizione del tumore con relativa estensione).
 
@@ -24,6 +24,7 @@ Queste immagini mostrano differenti livelli di attività nelle diverse intensit�
 Va definito un pacchetto software che permetterà di descrivere un sistema *PET* con caratteristiche (dimensione, risoluzione, numero pixel, ...) confgurabili.
 Il pacchetto sviluppato è da utilizzare per alcuni esempi di configurazione e di risultato diagnostico variando i diversi parametri costruttivi/operativi ricordando che risoluzioni temporali adeguate sono dell'ordine del *ms* o della frazione di *ns*.
 
+### Considerazioni
 Nell'output del progetto attualmente viene plottata una grossa X rossa che però, in teoria, sarebbe la posizione reale del tumore non nota all'utente. Per questo ha molto più senso plottare una o più delle seguenti:
 - posizione stimata vs posizione reale + errore;
 - mappa di densità in 2D su griglia proiettando le linee su una griglia di dimensione numero_pixel $\times$ numero_pixel e mostri l'immagine ricostruita. Ovviamente con più pixel o più eventi a disposizione il picco risulta più definito, mentre con meno eventi o una grande deviazione standard appare tutto più sfocato;
