@@ -15,7 +15,7 @@ Questa linea però dice solo che il tumore si trova da qualche parte lungo la co
 Per i sistemi con alta risoluzione temporale, la differenza di tempo di volo può fornire informazioni sulla posizione di emissione in quanto la minima differenza nel tempo di arrivo dei due fotoni fornisce un'informazione aggiuntiva che consente di restringere direttamente la posizione del punto di emissione lungo la linea di risposta.
 
 Inoltre lo scanner contiene diversi anelli di rivelatori che registrano le radiazioni rilasciate e i dati vengono raccolti da molti angoli diversi sulla base dei quali i computer producono una serie di immagini bidimensionali a colori da cui si ricostruiscono quelle tridimensionali.
-Queste immagini mostrano differenti livelli di attività nelle diverse intensità di colore
+Queste immagini mostrano differenti livelli di attività nelle diverse intensità di colore.
 
 Dettagli Progetto:
 Va definito un pacchetto software che permetterà di descrivere un sistema *PET* con caratteristiche (dimensioni, risoluzioni, numero pixel, ...) confgurabili.
@@ -30,7 +30,7 @@ Nell'output del progetto attualmente viene plottata una grossa X rossa che però
 Quindi nel grafico la X rossa può essere mantenuta come dato noto a priori per valutare l'errore e si può mostrare una mappa di densità ricostruita con errori.
 
 Procedimento:
-Costruisco una griglia quadrata di $\mathit{numero_pixel}\times \mathit{numero_pixel}$ su una regione di interesse che sta al centro dell'anello oppure addirittura su tutto lo spazio $-[R,R]\times[R,R]$.
+Costruisco una griglia quadrata di $\mathit{numero di pixel}\times \mathit{numero di pixel}$ su una regione di interesse che sta al centro dell'anello oppure addirittura su tutto lo spazio $-[R,R]\times[R,R]$.
 È necessario stabilire un campo visivo su entrambi gli assi x e y che sia diviso in numero_pixel celle per lato.
 Per ciascuna linea di risposta valida devo campionare k punti lungo il segmento che unisce due punti di impatto sull'anello con \textit{np.linspace(0,1,k)} e incremento di un dato peso (1?) la cella della griglia in cui ciascun punto cade.
 Con pochi punti lungo la retta i punti sembrano tutti staccati, con molti punti invece la striscia sembra più realistica.
