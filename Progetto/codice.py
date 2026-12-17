@@ -93,12 +93,13 @@ class PETconfig:
         c = x0**2 + y0**2 - R**2
         
         delta = b**2 - 4*c
-        if delta < 0:
+        if delta < 0.0:
             return None  # Nessuna intersezione non va bene
             
-        # soluzione positiva per t
         t = (-b + np.sqrt(delta)) / 2.0
-        
+        if t <= 0.0:
+            return None
+
         # coordinate del punto d'impatto sul rivelatore
         punto_impatto = origine + t * direzione
         return punto_impatto
@@ -109,6 +110,19 @@ class PETconfig:
     def annichilazione(self, N, centro=(0,0), sigma=0.01):
         x_ann, y_ann = self.distribuzione_tumore(N, centro, sigma)
         return x_ann, y_ann
+
+def chiedere_config():
+    print("Configurazione PET (premere invio per usare i valori di default):")
+    raggio_anello = input("Raggio dell'anello (cm) [default: 40.0]: ")
+    numero_pixel = input("Numero di pixel [default: 512]: ")
+    ris_temporale_ns = input("Risoluzione temporale (ns) [default: 0.3]: ")
+    n_rivelatori = input("Numero di rivelatori [default: 128]: ")
+    return PETconfig(
+    raggio_anello=float(raggio_anello) if raggio_anello else 40.0,
+    numero_pixel=int(numero_pixel) if numero_pixel else 512,
+    ris_temporale_ns=float(ris_temporale_ns) if ris_temporale_ns else 0.3,
+    n_rivelatori=int(n_rivelatori) if n_rivelatori else 128
+    )
 
 #####################################################################
 
