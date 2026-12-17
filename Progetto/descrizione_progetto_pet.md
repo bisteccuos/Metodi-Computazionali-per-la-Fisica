@@ -18,8 +18,6 @@ Per i sistemi ad alta risoluzione temporale, la differenza di tempo di volo può
 Inoltre lo scanner contiene diversi anelli di rivelatori che registrano le radiazioni rilasciate e i dati vengono raccolti da molti angoli diversi sulla base dei quali i computer producono una serie di immagini bidimensionali a colori da cui si ricostruiscono quelle tridimensionali.
 Queste immagini mostrano differenti livelli di attività nelle diverse intensità di colore.
 
----
-
 ## Procedimento
 Va definito un pacchetto software che permetterà di descrivere un sistema *PET* con caratteristiche (dimensione, risoluzione, numero pixel, ...) confgurabili.
 Il pacchetto sviluppato è da utilizzare per alcuni esempi di configurazione e di risultato diagnostico variando i diversi parametri costruttivi/operativi ricordando che risoluzioni temporali adeguate sono dell'ordine del *ms* o della frazione di *ns*.
